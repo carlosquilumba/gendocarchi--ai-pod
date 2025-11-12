@@ -1,0 +1,13 @@
+prompt: |
+  Objetivo: Generar ARQUITECTURA TECNOLÓGICA Y DE DESPLIEGUE con:
+  - arquitectura_tecnologica.descripcion (2–4 párrafos)
+  - especificacion_tecnica.items (pares nombre/valor)
+  - estandares_programacion.lineamientos (8–12)
+  - apis_microservicios.servicios (endpoints principales)
+  - despliegue_dev/test/prod.infraestructura (compute/storage/redes)
+  - ci_cd.pipeline (herramientas y fases)
+  - dr (RTO/RPO y mecanismos)
+  - observabilidad.kpis (5–8 KPIs)
+
+  Devuelve EXCLUSIVAMENTE YAML con esas claves.
+

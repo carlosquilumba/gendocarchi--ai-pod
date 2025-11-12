@@ -1,0 +1,108 @@
+# Definición de los servicios que componen la aplicación.
+services:
+  # Servicio de almacenamiento de objetos, compatible con S3.
+  # Se usará para guardar los documentos subidos y los generados.
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    ports:
+      - "${MINIO_API_PORT:-9090}:9000" # Puerto de la API de MinIO
+      - "${MINIO_CONSOLE_PORT:-9091}:9001" # Puerto de la consola web de MinIO
+    environment:
+      # Carga las credenciales desde el archivo .env
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      # Persiste los datos de MinIO en un volumen de Docker
+      - minio_data:/data
+    healthcheck:
+      # Comprueba que el servicio esté saludable antes de que otros dependan de él
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  # Microservicio encargado de extraer entidades de texto usando spaCy.
+  extractor:
+    build:
+      context: ./extractor # Construye la imagen desde la carpeta ./extractor
+    env_file: .env
+    ports:
+      - "${EXTRACTOR_PORT:-8001}:8000" # Mapea el puerto 8000 del contenedor al 8001 del host para evitar colisiones
+    restart: on-failure
+
+  # Servicio para ejecutar modelos de IA de forma local.
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: on-failure
+
+  # El cerebro de la aplicación. Orquesta el flujo y se comunica con la IA.
+  backend:
+    build:
+      context: ./backend
+    env_file: .env
+    ports:
+      - "${BACKEND_PORT:-8080}:8000"
+    environment:
+      # Carga la configuración de Azure OpenAI desde el archivo .env
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_DEPLOYMENT_NAME=${AZURE_OPENAI_DEPLOYMENT_NAME}
+    depends_on:
+      # Asegura que el backend no inicie hasta que los otros servicios estén listos
+      minio:
+        condition: service_healthy
+      extractor: 
+        condition: service_started
+      ollama:
+        condition: service_started
+    restart: on-failure
+    volumes:
+      - ./backend:/app
+      - ./templates:/app/templates
+      - ./prompts:/app/prompts:ro
+
+  # La interfaz de usuario web construida con React.
+  frontend:
+    build:
+      context: ./frontend
+    env_file: .env
+    ports:
+      - "${FRONTEND_PORT:-3030}:80"
+    depends_on:
+      # El frontend depende del backend para funcionar
+      - backend
+    restart: on-failure
+
+  minio-setup:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    env_file: .env
+    entrypoint: /bin/sh -c
+    command: >
+      "
+      set -e;
+      until mc alias set local http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD}; do
+        echo 'waiting for minio...'; sleep 2;
+      done;
+      for b in $(echo ${MINIO_DEFAULT_BUCKETS:-documents} | tr ';' ' '); do
+        mc ls local/$b >/dev/null 2>&1 || mc mb -p local/$b;
+      done;
+      "
+    restart: on-failure
+
+# Definición de volúmenes para la persistencia de datos.
+volumes:
+  minio_data:
+  ollama_data:

@@ -1,0 +1,14 @@
+prompt: |
+  Objetivo: Generar ARQUITECTURA DE DATOS y ESTRATEGIA DE TRATAMIENTO DE DATOS.
+
+  Devuelve EXCLUSIVAMENTE YAML:
+  arquitectura_datos:
+    descripcion: >
+      (2–4 párrafos; dominios, linajes, modelos lógicos y gobierno)
+  estrategia_datos:
+    pilares:
+      - nombre: "Gobierno y Calidad"
+        acciones: ["...", "..."]
+      - nombre: "Privacidad y Cumplimiento"
+        acciones: ["...", "..."]
+

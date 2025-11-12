@@ -1,0 +1,40 @@
+prompt: |
+  Objetivo: Generar ARQUITECTURA DE NEGOCIO con:
+  - arquitectura_negocio.descripcion (2–4 párrafos)
+  - alcance_funcional.items (10–15 bullets)
+  - requerimientos_funcionales.lista (10–15)
+  - requerimientos_no_funcionales.lista (10–15, medibles)
+  - procesos_clave.items (4–6, nombre+descripcion)
+  - actores_roles.items (actor, rol, 2–4 responsabilidades)
+  - contexto_c4 (descripcion + actores + sistemas_externos)
+
+  Devuelve EXCLUSIVAMENTE YAML:
+  arquitectura_negocio:
+    descripcion: >
+      ...
+  alcance_funcional:
+    items: ["...", "..."]
+  requerimientos_funcionales:
+    lista: ["...", "..."]
+  requerimientos_no_funcionales:
+    lista: ["...", "..."]
+  procesos_clave:
+    items:
+      - nombre: ""
+        descripcion: ""
+  actores_roles:
+    items:
+      - actor: ""
+        rol: ""
+        responsabilidades: ["", ""]
+  contexto_c4:
+    descripcion: >
+      ...
+    elementos:
+      actores:
+        - nombre: ""
+          descripcion: ""
+      sistemas_externos:
+        - nombre: ""
+          descripcion: ""
+

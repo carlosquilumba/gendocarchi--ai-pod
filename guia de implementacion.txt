@@ -1,0 +1,118 @@
+
+Guía de Implementación: Agente IA Generador de Documentos de Arquitectura (Proyectos Agentes IA)
+Versión: 1.3 (Revisada)
+Autor: Arquitecto de Soluciones Senior & Agente IA Gemini
+
+---
+
+1. Requisitos Previos
+---------------------
+- Docker Desktop 4.x (Windows/Mac) o Docker Engine 24+
+- Docker Compose v2 (`docker compose`)
+- Python 3.10+
+- Node.js 18+ y npm
+- Acceso a repositorio Git
+- Cuenta de Azure con acceso a **Azure OpenAI**
+- Plantilla Word base (`plantilla_arquitectura_v1.0.docx`)
+
+2. Estructura de Carpetas del Proyecto
+--------------------------------------
+- `backend/`: API principal (FastAPI) que orquesta generación y MinIO
+- `extractor/`: Microservicio (FastAPI + spaCy) para extracción de entidades
+- `frontend/`: UI (Nginx sirviendo app web)
+- `prompts/`: Prompts YAML por tipo de proyecto
+- `templates/` y `plantilla_*.docx`: Plantillas de documento
+- `docker-compose.yml`: Orquestación
+- `.env`: Variables (no versionar). `.env.example`: plantilla (versionado)
+
+3. Flujo de Orquestación
+------------------------
+1) Subir documentos fuente a MinIO vía `/upload`
+2) Llamar al extractor `/extract` (interno) desde el backend
+3) Generar secciones con Azure OpenAI (Semantic Kernel)
+4) Ensamblar DOCX y subirlo a MinIO; devolver URL presignada
+
+4. Implementación Paso a Paso
+-----------------------------
+1) Clonar el repositorio
+2) Copiar `.env.example` a `.env` y completar variables
+3) Levantar servicios: `docker compose up -d`
+4) Verificar salud:
+   - Backend: `http://localhost:8080/docs`
+   - Extractor: `http://localhost:8001/docs`
+   - MinIO Console: `http://localhost:9091`
+5) Pruebas rápidas (Postman): importar `postman/GenDocArchi.postman_collection.json` y ejecutar en orden
+
+5. Configuración y Despliegue
+--------------------------------
+### 5.1. Despliegue con Docker Compose
+El objetivo es un despliegue simplificado. Toda la aplicación será orquestada por `docker-compose.yml` y se debe poder levantar con:
+```bash
+docker compose up -d
+```
+
+### 5.2. Acceso a los Servicios
+Una vez levantados los contenedores, los servicios serán accesibles en las siguientes URLs:
+- **Frontend (Aplicación Principal):** `http://localhost:3030`
+- **Backend (Documentación API):** `http://localhost:8080/docs`
+- **Extractor (Documentación API):** `http://localhost:8001/docs`
+- **MinIO (Consola Web):** `http://localhost:9091`
+Nota: Puedes sobreescribir puertos con variables en `.env` (`FRONTEND_PORT`, `BACKEND_PORT`, `EXTRACTOR_PORT`, `MINIO_CONSOLE_PORT`, `MINIO_API_PORT`).
+
+### 5.3. Gestión de Configuración y Secretos
+Los secretos se gestionarán a través de un archivo `.env` en la raíz del proyecto, que no debe ser subido a Git.
+
+**Ejemplo de archivo `.env`:**
+```
+# Azure OpenAI
+AZURE_OPENAI_ENDPOINT="https://<tu-endpoint>.openai.azure.com/"
+AZURE_OPENAI_API_KEY="<tu-api-key>"
+AZURE_OPENAI_API_TYPE="azure"
+AZURE_OPENAI_DEPLOYMENT_NAME="<tu-deployment>"
+
+# Puertos (sobrescribibles)
+FRONTEND_PORT=3030
+BACKEND_PORT=8080
+EXTRACTOR_PORT=8001
+MINIO_CONSOLE_PORT=9091
+MINIO_API_PORT=9090
+
+# MinIO (desarrollo)
+MINIO_ROOT_USER=admin
+MINIO_ROOT_PASSWORD=admin123
+MINIO_DEFAULT_BUCKETS="documents"
+```
+
+6. APIs y Endpoints
+-------------------
+Backend (FastAPI `http://localhost:8080`):
+- `GET /` salud
+- `POST /upload` carga archivo (form-data `file`)
+- `POST /generate` genera documento (query: `project_id`, `project_type`)
+
+Extractor (FastAPI `http://localhost:8001`):
+- `GET /` salud
+- `POST /extract` extrae entidades (JSON: `{ "text": "..." }`)
+
+Total: 2 APIs, 5 endpoints.
+
+7. Pruebas con Postman
+----------------------
+Importa `postman/GenDocArchi.postman_collection.json` y ejecuta en este orden:
+1) Backend - Health
+2) Extractor - Health
+3) Backend - Upload (sube tu propuesta, por ejemplo `propuesta.txt`)
+4) Backend - Generate (usar `project_id=propuesta.txt`, `project_type=agentesia`)
+5) (Opcional) Extractor - Extract (probar texto libre)
+
+8. Mejora y Entrenamiento de la IA
+----------------------------------
+(Sin cambios)
+
+9. Anexo: Wireframe de la Interfaz de Usuario (HTML)
+----------------------------------------------------
+(Sin cambios)
+
+---
+
+Fin de la Guía

@@ -1,0 +1,19 @@
+prompt: |
+  Objetivo: Generar LICENCIAMIENTO, GOBERNANZA y HOJA DE RUTA.
+
+  Devuelve EXCLUSIVAMENTE YAML:
+  licenciamiento:
+    items:
+      - plataforma: "Azure OpenAI"
+        modelo: "Por token"
+        observaciones: "..."
+  gobernanza:
+    politicas:
+      - nombre: "Naming/Tagging"
+        objetivo: "..."
+  hoja_ruta:
+    fases:
+      - nombre: "Descubrimiento"
+        duracion_semanas: 2
+        dependencias: []
+

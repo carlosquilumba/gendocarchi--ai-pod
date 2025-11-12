@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "GenDocArchi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Backend - Health",
+      "request": {
+        "method": "GET",
+        "url": "{{backendUrl}}/"
+      }
+    },
+    {
+      "name": "Extractor - Health",
+      "request": {
+        "method": "GET",
+        "url": "{{extractorUrl}}/"
+      }
+    },
+    {
+      "name": "Backend - Upload",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": [] }
+          ]
+        },
+        "url": "{{backendUrl}}/upload"
+      }
+    },
+    {
+      "name": "Backend - Generate",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{backendUrl}}/generate?project_id={{projectId}}&project_type={{projectType}}",
+          "host": [ "{{backendUrl}}" ],
+          "path": [ "generate" ],
+          "query": [
+            { "key": "project_id", "value": "{{projectId}}" },
+            { "key": "project_type", "value": "{{projectType}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Extractor - Extract",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Ejemplo de texto para extraer entidades de Azure.\"\n}"
+        },
+        "url": "{{extractorUrl}}/extract"
+      }
+    }
+  ],
+  "variable": [
+    { "key": "backendUrl", "value": "http://localhost:8080" },
+    { "key": "extractorUrl", "value": "http://localhost:8001" },
+    { "key": "projectId", "value": "propuesta.txt" },
+    { "key": "projectType", "value": "agentesia" }
+  ]
+}
+

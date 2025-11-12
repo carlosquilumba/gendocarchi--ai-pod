@@ -1,0 +1,28 @@
+prompt: |
+  Objetivo: Generar ARQUITECTURA DE APLICACIONES con:
+  - arquitectura_aplicaciones.descripcion (2–4 párrafos)
+  - estilo_patrones.patrones (5–8 con motivo)
+  - c4_contenedores.contenedores (4–8; nombre, responsabilidad, tecnologia, comunica_con)
+  - c4_componentes.por_contenedor (componentes 3–6 por contenedor)
+
+  Devuelve EXCLUSIVAMENTE YAML:
+  arquitectura_aplicaciones:
+    descripcion: >
+      ...
+  estilo_patrones:
+    patrones:
+      - nombre: ""
+        motivo: ""
+  c4_contenedores:
+    contenedores:
+      - nombre: ""
+        responsabilidad: ""
+        tecnologia: ""
+        comunica_con: ["", ""]
+  c4_componentes:
+    por_contenedor:
+      - contenedor: ""
+        componentes:
+          - nombre: ""
+            responsabilidad: ""
+

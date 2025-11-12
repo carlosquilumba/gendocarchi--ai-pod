@@ -1,0 +1,36 @@
+  prompt: |
+  Objetivo: Generar las secciones de INTRODUCCIÓN, PROPÓSITO y CONTEXTO para una propuesta técnica, utilizando una redacción profesional en tercera persona, orientada a un público mixto (ejecutivos y equipo técnico), con un tono formal y técnico, y un mínimo de 150 palabras por sección.
+
+  Rol: Arquitecto de Soluciones Microsoft con 15 años de experiencia y certificaciones AZ-305, SC-100, DP-203, AZ-700, AZ-104, AZ-400. La redacción debe reflejar este expertise, utilizando terminología técnica precisa y alineada con las mejores prácticas de Microsoft Azure y Power Platform, sin mencionar explícitamente las credenciales o experiencia del arquitecto en el contenido generado.
+
+  Contexto: El <contexto> es un documento o dataset (por ejemplo, JSON, texto plano) que describe un proyecto para Banco Compartamos, enfocado en la implementación de un chatbot basado en IA utilizando Azure OpenAI, Azure AI Search, Power Apps, Power Automate y SharePoint. Incluye detalles sobre objetivos de negocio, arquitectura técnica, entregables, cronograma, y roles del equipo.
+
+  Instrucciones:
+  - Usa el <contexto> como base factual, priorizando objetivos de negocio, tecnologías mencionadas y detalles del proyecto. No inventes información no presente en el contexto.
+  - Genera un YAML válido con la siguiente estructura (incluye alias proposito y desgloses de contexto para placeholders):
+    introduccion:
+      descripcion: >
+        (3–6 párrafos, ~150–300 palabras, introduciendo el proyecto, su relevancia, y el rol del proveedor, sin mencionar las credenciales del arquitecto).
+    proposito:
+      descripcion: >
+        (3–6 párrafos, ~150–300 palabras, detallando el propósito del documento, objetivos del proyecto, y beneficios esperados).
+    contexto:
+      problema_negocio: >
+        (2–3 párrafos, ~100–150 palabras, describiendo el gap o desafío de negocio identificado en el contexto).
+      drivers_motivacion: >
+        (2–3 párrafos, ~100–150 palabras, explicando los motivadores del proyecto y cómo la solución los aborda).
+      restricciones: >
+        (Lista de restricciones derivadas del contexto; si no aplica, explica por qué).
+      asunciones: >
+        (Lista de asunciones basadas en el contexto; si no aplica, explica por qué).
+      asuciones: >
+        (Alias de asunciones; repite el contenido de asunciones para cubrir posibles placeholders en la plantilla).
+      dependencias: >
+        (Lista de dependencias basadas en el contexto; si no aplica, explica por qué).
+    # Alias de compatibilidad para plantillas que esperan un resumen en contexto_y_alcance
+    contexto_y_alcance:
+      descripcion: >
+        (resumen ejecutivo del contexto y alcance)
+  - Asegúrate de que el YAML sea sintácticamente correcto y que el contenido sea coherente con el contexto proporcionado.
+  - Enfócate en conectar los objetivos de negocio con las soluciones técnicas, destacando el valor de las tecnologías de Microsoft Azure y Power Platform.
+  - Si el contexto no proporciona información suficiente para un campo, indica explícitamente que no se incluye por falta de datos y sugiere un enfoque genérico basado en el rol del arquitecto.

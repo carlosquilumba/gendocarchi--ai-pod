@@ -1,0 +1,16 @@
+# Secretos
+.env
+
+# Dependencias de Node
+node_modules/
+
+# Dependencias y artefactos de Python
+__pycache__/
+*.pyc
+.venv/
+virtualenv/
+venv/
+
+# Archivos de IDE
+.vscode/
+.idea/

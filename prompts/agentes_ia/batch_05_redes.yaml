@@ -1,0 +1,24 @@
+prompt: |
+  Objetivo: Generar ARQUITECTURA DE REDES Y SEGURIDAD (visión + direccionamiento IP
+  + conectividad privada + controles de seguridad).
+
+  Devuelve EXCLUSIVAMENTE YAML:
+  redes_seguridad:
+    descripcion: >
+      (2–4 párrafos)
+  direccionamiento_ip:
+    vnets:
+      - nombre: "vnet-principal"
+        cidr: "10.x.0.0/16"
+        subredes:
+          - nombre: "app"
+            cidr: "10.x.1.0/24"
+  conectividad_privada:
+    escenarios:
+      - nombre: "ExpressRoute/Private Link"
+        descripcion: "..."
+  controles_seguridad:
+    controles:
+      - dominio: "Identidad"
+        items: ["MFA", "RBAC", "PIM"]
+

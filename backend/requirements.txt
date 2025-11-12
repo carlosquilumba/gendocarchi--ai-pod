@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+semantic-kernel
+python-docx
+Jinja2
+requests
+python-dotenv
+minio
+python-multipart
+docxtpl
+pypdf
+google-generativeai
